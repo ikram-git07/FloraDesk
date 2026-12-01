@@ -42,23 +42,23 @@
 
 
             <!-- lformulaire por l'ajout des plants -->
-            <section  class="rounded-xl bg-white p-5 ">
+            <section  class=" rounded-xl bg-white p-5 ">
                 <h2 class="mb-4 text-lg font-semibold text-green">Ajouter une plante</h2>
 
-                <form novalidate class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    <label class="block">
+                <form  class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <label  class="block">
                         <span class="mb-1 block text-sm font-medium ">Nom</span>
-                        <input type="text" required
+                        <input id="pname" type="text" required
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
 
 
 
-                    <label class="block">
+                    <label >
                         <span class="mb-1 block text-sm font-medium">Catégorie</span>
                         <select id="typePlant" required
-                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 ">
+                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2  ">
                             <option value="">Choisir...</option>
                             <option>Plante d'intérieur</option>
                             <option>Aromatique</option>
@@ -68,10 +68,10 @@
                         </select>
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
-                    <label class="block">
-                        <span class="mb-1 block text-sm font-medium">Exposition</span>
-                        <select required
-                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <label >
+                        <span  class="mb-1 block text-sm font-medium">Exposition</span>
+                        <select required id="position"
+                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
                             <option value="">Choisir...</option>
                             <option>Plein soleil</option>
                             <option>Mi-ombre</option>
@@ -80,22 +80,22 @@
                         </select>
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
-                    <label class="block">
+                    <label >
                         <span class="mb-1 block text-sm font-medium">Quantité</span>
-                        <input type="text" inputmode="numeric" required
+                        <input id="quantite" type="text"  required
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
 
-                    <label class="block">
-                        <span class="mb-1 block text-sm font-medium">Prix unitaire (DH)</span>
-                        <input type="text" inputmode="decimal" required
+                    <label >
+                        <span  class="mb-1 block text-sm font-medium">Prix unitaire (DH)</span>
+                        <input id="vprix" type="text" inputmode="decimal" required
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
 
 
-                    <label class="block">
+                    <label >
                         <span class="mb-1 block text-sm font-medium">URL de l'image (optionnel)</span>
                         <input type="url"
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
@@ -103,9 +103,9 @@
                     </label>
 
                     <div class="flex gap-3 md:col-span-2 lg:col-span-3">
-                        <button type="submit"
-                            class="rounded-lg bg-green-800 px-5 py-2 font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">Enregistrer</button>
-                        <button type="reset"
+                        <button id="save" type="submit"
+                            class="rounded-lg bg-green-800 px-5 py-2 font-medium text-white hover:bg-green-700  ">Enregistrer</button>
+                        <button  id="annuler" type="reset"
                             class="rounded-lg border border-stone-300 px-5 py-2 font-medium hover:bg-stone-100">Annuler</button>
                     </div>
 
@@ -128,7 +128,7 @@
                     <label class="block">
                         <span class="mb-1 block text-sm font-medium">Catégorie</span>
                         <select
-                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
                             <option value="">Toutes</option>
                             <option>Plante d'intérieur</option>
                             <option>Aromatique</option>
@@ -140,7 +140,7 @@
                     <label class="block">
                         <span class="mb-1 block text-sm font-medium">Trier par</span>
                         <select
-                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
                             <option>Nom (A-Z)</option>
                             <option>Nom (Z-A)</option>
                             <option>Prix croissant</option>
@@ -233,7 +233,7 @@
     <footer class="mt-10 bg-amber-900 py-4 text-center text-sm text-amber-50">
         <p>© 2026 FloraDesk – Pépinière</p>
     </footer>
-
+<script src="index.js" type="module"></script>
 </body>
 
 </html>
