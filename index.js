@@ -15,6 +15,12 @@ function afficher(liste) {
                        
                         <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
                 <img src="${plante.image}" alt="${plante.name} image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                ${plante .quantity <= 5 ? `
+                    <span class="absolute left-3 top-3 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white">Stock
+                            critique</span> ;
+                    ` : ""
+                }
+
             </div> 
                         <div class="space-y-1 p-4">
                             <h3 class="font-semibold text-green-800">${plante.name}</h3>
@@ -43,7 +49,7 @@ init();
 
 
 
-const annuler = document.querySelector("#annuler");
+
 const pname = document.querySelector("#pname");
 const typePlant = document.querySelector("#typePlant");
 const position = document.querySelector("#position");

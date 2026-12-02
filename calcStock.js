@@ -14,5 +14,4 @@ const price =plants.reduce((acc, plante) =>{
 }, 0);
 
 totl.textContent =price + " DH"
-
 }
