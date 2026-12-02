@@ -1,30 +1,20 @@
 import { getcard } from "./api.js"
 
-
-const pname = document.querySelector("#pname");
-const typePlant = document.querySelector("#typePlant");
-const pposition = document.querySelector("#position");
-const quantite = document.querySelector("#quantite");
-const vprix = document.querySelector("#vprix");
-const save = document.querySelector("#save");
-const annuler = document.querySelector("#annuler");
-
-// affichage des plants dans aside 
+// affichage des plants dans lmain
 const cparent = document.getElementById("continair");
 console.log(cparent);
-async function cparente() {
-    const afficher = await getcard();
+let plants =[];
+
+ function afficher(liste) {
+    // const afficher = await getcard();
     cparent.innerHTML = "";
-    afficher.forEach((plante) => {
+    liste.forEach((plante) => {
         cparent.innerHTML += `
-
-
                  <article class="overflow-hidden rounded-xl bg-white ">
                        
                         <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
                 <img src="${plante.image}" alt="${plante.name} image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-            </div>
-                        
+            </div> 
                         <div class="space-y-1 p-4">
                             <h3 class="font-semibold text-green-800">${plante.name}</h3>
                             <p class="text-sm italic text-stone-600">${plante.scientificName}</p>
@@ -39,12 +29,48 @@ async function cparente() {
                                     class="rounded-lg bg-red-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-red-500">Supprimer</button>
                             </div>
                         </div>
-                    </article>
-                
+                    </article> 
 `
     })
 }
-cparente();
+async function init(){
+    plants =await getcard();
+    afficher(plants);
+}
+init();
 
 
 
+const annuler = document.querySelector("#annuler");
+const pname = document.querySelector("#pname");
+const typePlant = document.querySelector("#typePlant");
+const position = document.querySelector("#position");
+const quantite = document.querySelector("#quantite");
+const vprix = document.querySelector("#vprix");
+const save = document.querySelector("#save");
+const image =document.querySelector("#image");
+
+const form = save.closest("form");
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nouvelle = {
+        id: crypto.randomUUID(),
+        name: pname.value,
+        scientificName: "",
+        category: typePlant.value,
+        exposition: position.value,
+        quantity: Number(quantite.value),
+        price: Number(vprix.value),
+        image: image.value || "https://th.bing.com/th/id/OIP.hln6xoMCJ54vgbw8fmJ_0wHaHa?w=157&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+    };
+
+    plants.unshift(nouvelle);
+    afficher(plants);
+    form.reset();
+});
+
+
+
+ 

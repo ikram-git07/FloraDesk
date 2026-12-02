@@ -26,22 +26,22 @@
             <section >
                 <div class="grid gap-4 sm:grid-cols-3">
                     <article class="rounded-xl border-l-4 border-amber-900 bg-green-100 p-4">
-                        <p class="text-sm">Références en stock</p>
-                        <p class="text-3xl font-semibold text-green-800">42</p>
+                        <p   class="text-sm">Références en stock</p>
+                        <p  id="calcStock" class="text-3xl font-semibold text-green-800">42</p>
                     </article>
                     <article class="rounded-xl border-l-4 border-amber-900 bg-green-100 p-4">
                         <p class="text-sm">Quantité totale</p>
-                        <p class="text-3xl font-semibold text-green-800">534</p>
+                        <p id="calcQuant" class="text-3xl font-semibold text-green-800">534</p>
                     </article>
                     <article class="rounded-xl border-l-4 border-amber-900 bg-green-100 p-4">
                         <p class="text-sm">Valeur de l'inventaire</p>
-                        <p class="text-3xl font-semibold text-green-800">65327 DH</p>
+                        <p id="totl" class="text-3xl font-semibold text-green-800">65327 DH</p>
                     </article>
                 </div>
             </section>
 
 
-            <!-- lformulaire por l'ajout des plants -->
+            <!-- lformulaire pour l'ajout des plants -->
             <section  class=" rounded-xl bg-white p-5 ">
                 <h2 class="mb-4 text-lg font-semibold text-green">Ajouter une plante</h2>
 
@@ -97,7 +97,7 @@
 
                     <label >
                         <span class="mb-1 block text-sm font-medium">URL de l'image (optionnel)</span>
-                        <input type="url"
+                        <input id="image" type="url"
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
@@ -223,3 +223,17 @@
 </body>
 
 </html>
+
+
+
+
+<!-- <label class="block">
+  <span class="mb-1 block text-sm font-medium">Arrosage</span>
+  <select required class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+    <option value="">Choisir…</option>
+    <option>Faible</option>
+    <option>Modéré</option>
+    <option>Fréquent</option>
+  </select>
+  <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+</label> -->
