@@ -1,54 +1,6 @@
 import { getcard } from "./api.js"
 import { caluleStock } from "./calcStock.js"
 
-// affichage des plants dans lmain
-const cparent = document.getElementById("continair");
-console.log(cparent);
-let plants = [];
-
-function afficher(liste) {
-    // const afficher = await getcard();
-    cparent.innerHTML = "";
-    liste.forEach((plante) => {
-        cparent.innerHTML += `
-                 <article class="overflow-hidden rounded-xl bg-white ">
-                       
-                        <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
-                <img src="${plante.image}" alt="${plante.name} image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                ${plante .quantity <= 5 ? `
-                    <span class="absolute left-3 top-3 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white">Stock
-                            critique</span> ;
-                    ` : ""
-                }
-
-            </div> 
-                        <div class="space-y-1 p-4">
-                            <h3 class="font-semibold text-green-800">${plante.name}</h3>
-                            <p class="text-sm italic text-stone-600">${plante.scientificName}</p>
-                            <p class="text-sm"><span
-                                    class="rounded bg-green-100 px-2 py-0.5 text-green-800">${plante.category}</span> · ${plante.exposition}
-                            </p>
-                            <p class="text-sm">Stock : <strong>${plante.quantity}</strong> · <strong>${plante.price} DH</strong></p>
-                            <div class="flex flex-row flex-nowrap gap-2 pt-3">
-                                <button type="button"
-                                    class="rounded-lg bg-amber-500 px-4 py-1.5 text-sm font-medium hover:bg-amber-400">Modifier</button>
-                                <button type="button"
-                                    class="rounded-lg bg-red-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-red-500">Supprimer</button>
-                            </div>
-                        </div>
-                    </article> 
-`
-    })
-}
-async function init() {
-    plants = await getcard();
-    caluleStock(plants, calcStock, calcQuant, totl)
-    afficher(plants);
-}
-init();
-
-
-
 
 const pname = document.querySelector("#pname");
 const typePlant = document.querySelector("#typePlant");
@@ -57,6 +9,59 @@ const quantite = document.querySelector("#quantite");
 const vprix = document.querySelector("#vprix");
 const save = document.querySelector("#save");
 const image = document.querySelector("#image");
+
+const calcStock = document.querySelector("#calcStock");
+const calcQuant = document.querySelector("#calcQuant");
+const totl = document.querySelector("#totl");
+
+
+
+// affichage des plants dans lmain
+const cparent = document.getElementById("continair");
+console.log(cparent);
+let plants = [];
+
+function afficher(liste) {
+    cparent.innerHTML = "";
+    liste.forEach((plante) => {
+        cparent.innerHTML += `
+                 <article class=" card overflow-hidden rounded-xl bg-white ">
+                       
+                        <div id="" class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
+                   <img src="${plante.image}" alt="${plante.name} image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  ${plante .quantity <= 5 ? `
+                    <span class="absolute left-3 top-3 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white">Stock
+                            critique</span> ;
+                    ` : ""
+                }
+
+            </div>
+                        <div class=" space-y-1 p-4">
+                            <h3 class="font-semibold text-green-800">${plante.name}</h3>
+                            <p class="text-sm italic text-stone-600">${plante.scientificName}</p>
+                            <p class="text-sm"><span
+                                    class="rounded bg-green-100 px-2 py-0.5 text-green-800">${plante.category}</span> · ${plante.exposition}
+                            </p>
+                            <p class="text-sm">Stock : <strong>${plante.quantity}</strong> · <strong>${plante.price} DH</strong></p>
+                            <div class="flex flex-row flex-nowrap gap-2 pt-3">
+                                <button id="edit" type="button"
+                                    class=" modif rounded-lg bg-amber-500 px-4 py-1.5 text-sm font-medium hover:bg-amber-400">Modifier</button>
+                                <button id="supprimer" type="button"
+                                    class="delete rounded-lg bg-red-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-red-500">Supprimer</button>
+                            </div>
+                        </div>
+                    </article> 
+`
+    })
+}
+
+async function init() {
+    plants = await getcard();
+    caluleStock(plants, calcStock, calcQuant, totl)
+    afficher(plants);
+}
+init();
+
 
 const form = save.closest("form");
 
@@ -80,6 +85,15 @@ form.addEventListener("submit", (e) => {
 });
 
 
-const calcStock = document.querySelector("#calcStock");
-const calcQuant = document.querySelector("#calcQuant");
-const totl = document.querySelector("#totl");
+const parent =document.querySelector("#continair");
+if (parent){
+    parent.addEventListener("click", (e) => {
+        if (e.target.classList.contains("delete")){
+    const card =e.target.closest(".card");
+        card.remove();
+        console.log("La plante a ete supprimée ");
+        }   
+    });
+} else {
+    console.error("Parent element not found. Check your HTML ID.");
+}
