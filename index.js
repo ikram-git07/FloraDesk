@@ -1,11 +1,12 @@
 import { getcard } from "./api.js"
+import { caluleStock } from "./calcStock.js"
 
 // affichage des plants dans lmain
 const cparent = document.getElementById("continair");
 console.log(cparent);
-let plants =[];
+let plants = [];
 
- function afficher(liste) {
+function afficher(liste) {
     // const afficher = await getcard();
     cparent.innerHTML = "";
     liste.forEach((plante) => {
@@ -33,8 +34,9 @@ let plants =[];
 `
     })
 }
-async function init(){
-    plants =await getcard();
+async function init() {
+    plants = await getcard();
+    caluleStock(plants, calcStock, calcQuant, totl)
     afficher(plants);
 }
 init();
@@ -48,7 +50,7 @@ const position = document.querySelector("#position");
 const quantite = document.querySelector("#quantite");
 const vprix = document.querySelector("#vprix");
 const save = document.querySelector("#save");
-const image =document.querySelector("#image");
+const image = document.querySelector("#image");
 
 const form = save.closest("form");
 
@@ -72,5 +74,6 @@ form.addEventListener("submit", (e) => {
 });
 
 
-
- 
+const calcStock = document.querySelector("#calcStock");
+const calcQuant = document.querySelector("#calcQuant");
+const totl = document.querySelector("#totl");
