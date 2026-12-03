@@ -23,11 +23,11 @@
         <div class="min-w-0 flex-1 space-y-8">
 
 
-            <section >
+            <section>
                 <div class="grid gap-4 sm:grid-cols-3">
                     <article class="rounded-xl border-l-4 border-amber-900 bg-green-100 p-4">
-                        <p   class="text-sm">Références en stock</p>
-                        <p  id="calcStock" class="text-3xl font-semibold text-green-800">--</p>
+                        <p class="text-sm">Références en stock</p>
+                        <p id="calcStock" class="text-3xl font-semibold text-green-800">--</p>
                     </article>
                     <article class="rounded-xl border-l-4 border-amber-900 bg-green-100 p-4">
                         <p class="text-sm">Quantité totale</p>
@@ -42,11 +42,11 @@
 
 
             <!-- lformulaire pour l'ajout des plants -->
-            <section  class=" rounded-xl bg-white p-5 ">
+            <section class=" rounded-xl bg-white p-5 ">
                 <h2 class="mb-4 text-lg font-semibold text-green">Ajouter une plante</h2>
 
-                <form  class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    <label  class="block">
+                <form class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <label class="block">
                         <span class="mb-1 block text-sm font-medium ">Nom</span>
                         <input id="pname" type="text" required
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
@@ -54,7 +54,7 @@
                     </label>
 
 
-                    <label >
+                    <label>
                         <span class="mb-1 block text-sm font-medium">Catégorie</span>
                         <select id="typePlant" required
                             class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2  ">
@@ -67,8 +67,8 @@
                         </select>
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
-                    <label >
-                        <span  class="mb-1 block text-sm font-medium">Exposition</span>
+                    <label>
+                        <span class="mb-1 block text-sm font-medium">Exposition</span>
                         <select required id="position"
                             class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
                             <option value="">Choisir...</option>
@@ -79,22 +79,22 @@
                         </select>
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
-                    <label >
+                    <label>
                         <span class="mb-1 block text-sm font-medium">Quantité</span>
-                        <input id="quantite" type="text"  required
+                        <input id="quantite" type="text" required
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
 
-                    <label >
-                        <span  class="mb-1 block text-sm font-medium">Prix unitaire (DH)</span>
+                    <label>
+                        <span class="mb-1 block text-sm font-medium">Prix unitaire (DH)</span>
                         <input id="vprix" type="text" inputmode="decimal" required
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
 
 
-                    <label >
+                    <label>
                         <span class="mb-1 block text-sm font-medium">URL de l'image (optionnel)</span>
                         <input id="image" type="url"
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
@@ -104,7 +104,7 @@
                     <div class="flex gap-3 md:col-span-2 lg:col-span-3">
                         <button id="save" type="submit"
                             class="rounded-lg bg-green-800 px-5 py-2 font-medium text-white hover:bg-green-700  ">Enregistrer</button>
-                        <button  id="annuler" type="reset"
+                        <button id="annuler" type="reset"
                             class="rounded-lg border border-stone-300 px-5 py-2 font-medium hover:bg-stone-100">Annuler</button>
                     </div>
 
@@ -126,8 +126,7 @@
                     </label>
                     <label class="block">
                         <span class="mb-1 block text-sm font-medium">Catégorie</span>
-                        <select
-                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
+                        <select class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
                             <option value="">Toutes</option>
                             <option>Plante d'intérieur</option>
                             <option>Aromatique</option>
@@ -138,8 +137,7 @@
                     </label>
                     <label class="block">
                         <span class="mb-1 block text-sm font-medium">Trier par</span>
-                        <select
-                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
+                        <select class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
                             <option>Nom (A-Z)</option>
                             <option>Nom (Z-A)</option>
                             <option>Prix croissant</option>
@@ -159,14 +157,13 @@
                 <div class="pparent grid gap-8 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 " id="continair">
 
 
-                   
+
                 </div>
             </section>
         </div>
 
-       <!-- c pour le Météo -->
-        <aside 
-            class="order-first h-fit space-y-4 rounded-xl bg-white p-4 lg:order-last lg:top-4 lg:w-72">
+        <!-- c pour le Météo -->
+        <aside class="order-first h-fit space-y-4 rounded-xl bg-white p-4 lg:order-last lg:top-4 lg:w-72">
             <h2 class="text-lg font-semibold text-green-800">Météo</h2>
 
             <label class="block">
@@ -178,7 +175,7 @@
                 class="w-full rounded-lg bg-green-800 px-4 py-2 font-medium text-white hover:bg-green-700">Voir la
                 météo</button>
 
-            <div  class="space-y-2 text-sm">
+            <div class="space-y-2 text-sm">
                 <p class="hidden text-stone-600">Chargement…</p>
                 <p role="alert" class="hidden rounded-lg bg-red-50 p-2 text-red-700">Erreur : ville introuvable ou pas
                     de connexion.</p>
@@ -192,27 +189,46 @@
 
     <footer class="mt-10 bg-amber-900 py-4 text-center text-sm text-amber-50">
         <p>© 2026 FloraDesk – Pépinière</p>
-        
+
     </footer>
     <!-- Modal de suppression -->
-<div id="modalSupp" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-  <div role="dialog" aria-modal="true" class="w-full max-w-sm rounded-xl bg-white p-6">
-    <h2 class="text-lg font-semibold text-green-800">Supprimer cette plante ?</h2>
-    <p class="mt-2 text-sm text-stone-600">Cette action est définitive.</p>
+    <div id="modalSupp" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div role="dialog" aria-modal="true" class="w-full max-w-sm rounded-xl bg-white p-6">
+            <h2 class="text-lg font-semibold text-green-800">Supprimer cette plante ?</h2>
+            <p class="mt-2 text-sm text-stone-600">Cette action est définitive.</p>
 
-    <div class="mt-5 flex justify-end gap-3">
-      <button id="annulerSupp" type="button" class="rounded-lg border border-stone-300 px-4 py-2 text-sm">Annuler</button>
-      <button id="confirmerSupp" type="button" class="rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-500">Supprimer</button>
+            <div class="mt-5 flex justify-end gap-3">
+                <button id="annulerSupp" type="button"
+                    class="rounded-lg border border-stone-300 px-4 py-2 text-sm">Annuler</button>
+                <button id="confirmerSupp" type="button"
+                    class="rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-500">Supprimer</button>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
 
 
     <!-- Modal de modification -->
-<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-  <div role="dialog" aria-modal="true" class="w-full max-w-md rounded-xl bg-white p-6">
-    <h2 class="text-lg font-semibold text-green-800">Modifier la plante</h2>
+    <div id="modalmodif" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div role="dialog" aria-modal="true" class="w-full max-w-md rounded-xl bg-white p-6">
+            <h2 class="text-lg font-semibold text-green-800">Modifier la plante</h2>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- 
+    
     <form class="mt-4 space-y-3">
       <label class="block">
         <span class="mb-1 block text-sm font-medium">Nom</span>
@@ -264,14 +280,78 @@
       </label>
 
       <div class="flex justify-end gap-3">
-        <button type="button" class="rounded-lg border border-stone-300 px-4 py-2 text-sm">Annuler</button>
-        <button type="submit" class="rounded-lg bg-green-800 px-4 py-2 text-sm text-white hover:bg-green-700">Enregistrer</button>
+        <button  id="annulerModif" type="button" class="rounded-lg border border-stone-300 px-4 py-2 text-sm">Annuler</button>
+        <button id="saveModif" type="submit" class="rounded-lg bg-green-800 px-4 py-2 text-sm text-white hover:bg-green-700">Enregistrer</button>
       </div>
-    </form>
-  </div>
-</div>
-    
-<script src="index.js" type="module"></script>
+    </form> -->
+
+            <form id="formModif" class="mt-4 space-y-3">
+
+                <label class="block">
+                    <span class="mb-1 block text-sm font-medium">Nom</span>
+                    <input id="modifName" type="text" required
+                        class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+                </label>
+
+                <label class="block">
+                    <span class="mb-1 block text-sm font-medium">Catégorie</span>
+                    <select id="modifTypePlant" required
+                        class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2">
+                        <option value="">Choisir...</option>
+                        <option>Plante d'intérieur</option>
+                        <option>Aromatique</option>
+                        <option>Arbre fruitier</option>
+                        <option>Succulente</option>
+                        <option>Plante ornementale</option>
+                    </select>
+                </label>
+
+                <label class="block">
+                    <span class="mb-1 block text-sm font-medium">Exposition</span>
+                    <select id="modifPosition" required
+                        class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2">
+                        <option value="">Choisir...</option>
+                        <option>Plein soleil</option>
+                        <option>Mi-ombre</option>
+                        <option>Ombre</option>
+                        <option>Lumière indirecte</option>
+                    </select>
+                </label>
+
+                <label class="block">
+                    <span class="mb-1 block text-sm font-medium">Quantité</span>
+                    <input id="modifQuantite" type="number" required
+                        class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+                </label>
+
+                <label class="block">
+                    <span class="mb-1 block text-sm font-medium">Prix unitaire (DH)</span>
+                    <input id="modifVprix" type="number" required
+                        class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+                </label>
+
+                <label class="block">
+                    <span class="mb-1 block text-sm font-medium">URL de l'image (optionnel)</span>
+                    <input id="modifImage" type="url" class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+                </label>
+
+                <div class="flex justify-end gap-3">
+                    <button id="annulerModif" type="button"
+                        class="rounded-lg border border-stone-300 px-4 py-2 text-sm">
+                        Annuler
+                    </button>
+
+                    <button type="submit" id="saveModif"
+                        class="rounded-lg bg-green-800 px-4 py-2 text-sm text-white hover:bg-green-700">
+                        Enregistrer
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js" type="module"></script>
 </body>
 
 </html>

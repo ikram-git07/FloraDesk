@@ -50,7 +50,6 @@ function afficher(liste) {
                     </article> 
 `
     })
-
 }
 
 
@@ -63,7 +62,6 @@ init();
 
 
 const form = save.closest("form");
-
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -79,7 +77,7 @@ form.addEventListener("submit", (e) => {
     };
 
     plants.unshift(nouvelle);
-     afficher(plants);
+    afficher(plants);
     caluleStock(plants, calcStock, calcQuant, totl);
     form.reset();
 });
@@ -87,35 +85,81 @@ form.addEventListener("submit", (e) => {
 const calcStock = document.querySelector("#calcStock");
 const calcQuant = document.querySelector("#calcQuant");
 const totl = document.querySelector("#totl");
- 
+
 const modalSupp = document.querySelector("#modalSupp");
 const annulerSupp = document.querySelector("#annulerSupp");
 const confirmerSupp = document.querySelector("#confirmerSupp");
 
 // la supprission
-let idASupprimer =null;
-
-function fermerModalSupp(){
+let idASupprimer = null;
+let idmodifer = null;
+function fermerModalSupp() {
     modalSupp.classList.add("hidden");
-    idASupprimer = null;
 }
 
-
 cparent.addEventListener("click", (e) => {
-  if (e.target.classList.contains("delete")) {
-    idASupprimer = e.target.closest(".card").dataset.id;
-    modalSupp.classList.remove("hidden");
-  }
+    if (e.target.classList.contains("delete")) {
+        idASupprimer = e.target.closest(".card").dataset.id;
+        modalSupp.classList.remove("hidden");
+    }
+    else if (e.target.classList.contains("modif")) {
+        idmodifer = e.target.closest(".card").dataset.id;
+        console.log(idmodifer)
+        let warda = plants.find((p) => p.id === idmodifer)
+        console.log(warda)
+        document.querySelector("#modifName").value = warda.name
+        document.querySelector("#modifTypePlant").value = warda.category
+        document.querySelector("#modifPosition").value = warda.exposition
+        document.querySelector("#modifQuantite").value = warda.quantity
+        document.querySelector("#modifVprix").value = warda.price
+        document.querySelector("#modifImage").value = warda.image
+
+        document.querySelector("#formModif").addEventListener("submit", () =>{
+            console.log(warda)
+            warda ={
+                name:warda.modifName,
+                category:warda.modifTypePlant,
+                exposition:warda.modifPosition,
+                quantity:warda.modifQuantite,
+                price :warda.modifVprix,
+                image :warda.modifImage
+            }
+        })
+ afficherModalmodif();
+
+
+    }
 });
 
-annulerSupp.addEventListener("click", fermerModalSupp);
 
+
+annulerSupp.addEventListener("click", fermerModalSupp);
 confirmerSupp.addEventListener("click", () => {
-     plants = plants.filter((p) => String(p.id) !== idASupprimer);
+    plants = plants.filter((p) => String(p.id) !== idASupprimer);
     afficher(plants);
     caluleStock(plants, calcStock, calcQuant, totl);
     fermerModalSupp();
 });
+
+// la modification
+
+const modalmodif = document.querySelector("#modalmodif");
+const annulerModif = document.querySelector("#annulerModif");
+const saveModif = document.querySelector("#saveModif");
+
+annulerModif.addEventListener("click", annulerModificat);
+function afficherModalmodif() {
+    modalmodif.classList.add("flex");
+    modalmodif.classList.remove("hidden");
+
+}
+
+function annulerModificat() {
+    modalmodif.classList.remove("flex");
+    modalmodif.classList.add("hidden");
+}
+
+
 
 
 
