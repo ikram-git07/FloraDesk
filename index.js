@@ -102,34 +102,21 @@ cparent.addEventListener("click", (e) => {
         idASupprimer = e.target.closest(".card").dataset.id;
         modalSupp.classList.remove("hidden");
     }
-    else if (e.target.classList.contains("modif")) {
+        else if (e.target.classList.contains("modif")) {
         idmodifer = e.target.closest(".card").dataset.id;
-        console.log(idmodifer)
-        let warda = plants.find((p) => p.id === idmodifer)
-        console.log(warda)
-        document.querySelector("#modifName").value = warda.name
-        document.querySelector("#modifTypePlant").value = warda.category
-        document.querySelector("#modifPosition").value = warda.exposition
-        document.querySelector("#modifQuantite").value = warda.quantity
-        document.querySelector("#modifVprix").value = warda.price
-        document.querySelector("#modifImage").value = warda.image
+        const warda = plants.find((p) => String(p.id) === idmodifer);
 
-        document.querySelector("#formModif").addEventListener("submit", () =>{
-            console.log(warda)
-            warda ={
-                name:warda.modifName,
-                category:warda.modifTypePlant,
-                exposition:warda.modifPosition,
-                quantity:warda.modifQuantite,
-                price :warda.modifVprix,
-                image :warda.modifImage
-            }
-        })
- afficherModalmodif();
+        document.querySelector("#modifName").value = warda.name;
+        document.querySelector("#modifTypePlant").value = warda.category;
+        document.querySelector("#modifPosition").value = warda.exposition;
+        document.querySelector("#modifQuantite").value = warda.quantity;
+        document.querySelector("#modifVprix").value = warda.price;
+        document.querySelector("#modifImage").value = warda.image;
 
-
+        afficherModalmodif();
     }
 });
+
 
 
 
@@ -148,6 +135,27 @@ const annulerModif = document.querySelector("#annulerModif");
 const saveModif = document.querySelector("#saveModif");
 
 annulerModif.addEventListener("click", annulerModificat);
+
+document.querySelector("#formModif").addEventListener("submit", (e) => {
+    e.preventDefault();
+    console.log("submit khdam", idmodifer);
+    const plante =plants.find((p)=> String(p.id) === idmodifer);
+
+    plante.name = document.querySelector("#modifName").value;
+    plante.category = document.querySelector("#modifTypePlant").value;
+    plante.exposition = document.querySelector("#modifPosition").value;
+    plante.quantity = Number(document.querySelector("#modifQuantite").value);
+    plante.price = Number(document.querySelector("#modifVprix").value);
+    plante.image = document.querySelector("#modifImage").value;
+
+
+    afficher(plants);
+    caluleStock(plants, calcStock, calcQuant, totl);
+    annulerModificat();
+    idmodifer = null;
+});
+
+
 function afficherModalmodif() {
     modalmodif.classList.add("flex");
     modalmodif.classList.remove("hidden");
