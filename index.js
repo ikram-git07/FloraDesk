@@ -10,9 +10,7 @@ const vprix = document.querySelector("#vprix");
 const save = document.querySelector("#save");
 const image = document.querySelector("#image");
 
-const calcStock = document.querySelector("#calcStock");
-const calcQuant = document.querySelector("#calcQuant");
-const totl = document.querySelector("#totl");
+
 
 
 
@@ -25,17 +23,16 @@ function afficher(liste) {
     cparent.innerHTML = "";
     liste.forEach((plante) => {
         cparent.innerHTML += `
-                 <article class=" card overflow-hidden rounded-xl bg-white ">
-                       
-                        <div id="" class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
+                       <article class="card overflow-hidden rounded-xl bg-white" data-id="${plante.id}">                       
+                        <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
                    <img src="${plante.image}" alt="${plante.name} image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                  ${plante .quantity <= 5 ? `
+                  ${plante.quantity <= 5 ? `
                     <span class="absolute left-3 top-3 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white">Stock
-                            critique</span> ;
+                            critique</span>
                     ` : ""
-                }
+            }
 
-            </div>
+               </div>   
                         <div class=" space-y-1 p-4">
                             <h3 class="font-semibold text-green-800">${plante.name}</h3>
                             <p class="text-sm italic text-stone-600">${plante.scientificName}</p>
@@ -44,16 +41,18 @@ function afficher(liste) {
                             </p>
                             <p class="text-sm">Stock : <strong>${plante.quantity}</strong> · <strong>${plante.price} DH</strong></p>
                             <div class="flex flex-row flex-nowrap gap-2 pt-3">
-                                <button id="edit" type="button"
+                                <button type="button"
                                     class=" modif rounded-lg bg-amber-500 px-4 py-1.5 text-sm font-medium hover:bg-amber-400">Modifier</button>
-                                <button id="supprimer" type="button"
+                                <button type="button"
                                     class="delete rounded-lg bg-red-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-red-500">Supprimer</button>
                             </div>
                         </div>
                     </article> 
 `
     })
+
 }
+
 
 async function init() {
     plants = await getcard();
@@ -80,20 +79,43 @@ form.addEventListener("submit", (e) => {
     };
 
     plants.unshift(nouvelle);
-    afficher(plants);
+     afficher(plants);
+    caluleStock(plants, calcStock, calcQuant, totl);
     form.reset();
 });
 
+const calcStock = document.querySelector("#calcStock");
+const calcQuant = document.querySelector("#calcQuant");
+const totl = document.querySelector("#totl");
+ 
+const modalSupp = document.querySelector("#modalSupp");
+const annulerSupp = document.querySelector("#annulerSupp");
+const confirmerSupp = document.querySelector("#confirmerSupp");
 
-const parent =document.querySelector("#continair");
-if (parent){
-    parent.addEventListener("click", (e) => {
-        if (e.target.classList.contains("delete")){
-    const card =e.target.closest(".card");
-        card.remove();
-        console.log("La plante a ete supprimée ");
-        }   
-    });
-} else {
-    console.error("Parent element not found. Check your HTML ID.");
+// la supprission
+let idASupprimer =null;
+
+function fermerModalSupp(){
+    modalSupp.classList.add("hidden");
+    idASupprimer = null;
 }
+
+
+cparent.addEventListener("click", (e) => {
+  if (e.target.classList.contains("delete")) {
+    idASupprimer = e.target.closest(".card").dataset.id;
+    modalSupp.classList.remove("hidden");
+  }
+});
+
+annulerSupp.addEventListener("click", fermerModalSupp);
+
+confirmerSupp.addEventListener("click", () => {
+     plants = plants.filter((p) => String(p.id) !== idASupprimer);
+    afficher(plants);
+    caluleStock(plants, calcStock, calcQuant, totl);
+    fermerModalSupp();
+});
+
+
+

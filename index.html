@@ -194,6 +194,83 @@
         <p>© 2026 FloraDesk – Pépinière</p>
         
     </footer>
+    <!-- Modal de suppression -->
+<div id="modalSupp" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+  <div role="dialog" aria-modal="true" class="w-full max-w-sm rounded-xl bg-white p-6">
+    <h2 class="text-lg font-semibold text-green-800">Supprimer cette plante ?</h2>
+    <p class="mt-2 text-sm text-stone-600">Cette action est définitive.</p>
+
+    <div class="mt-5 flex justify-end gap-3">
+      <button id="annulerSupp" type="button" class="rounded-lg border border-stone-300 px-4 py-2 text-sm">Annuler</button>
+      <button id="confirmerSupp" type="button" class="rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-500">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Modal de modification -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+  <div role="dialog" aria-modal="true" class="w-full max-w-md rounded-xl bg-white p-6">
+    <h2 class="text-lg font-semibold text-green-800">Modifier la plante</h2>
+
+    <form class="mt-4 space-y-3">
+      <label class="block">
+        <span class="mb-1 block text-sm font-medium">Nom</span>
+        <input type="text" required class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+        <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+      </label>
+
+      <label class="block">
+        <span class="mb-1 block text-sm font-medium">Catégorie</span>
+        <select required class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2">
+          <option value="">Choisir...</option>
+          <option>Plante d'intérieur</option>
+          <option>Aromatique</option>
+          <option>Arbre fruitier</option>
+          <option>Succulente</option>
+          <option>Plante ornementale</option>
+        </select>
+        <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+      </label>
+
+      <label class="block">
+        <span class="mb-1 block text-sm font-medium">Exposition</span>
+        <select required class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2">
+          <option value="">Choisir...</option>
+          <option>Plein soleil</option>
+          <option>Mi-ombre</option>
+          <option>Ombre</option>
+          <option>Lumière indirecte</option>
+        </select>
+        <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+      </label>
+
+      <label class="block">
+        <span class="mb-1 block text-sm font-medium">Quantité</span>
+        <input type="text" required class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+        <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+      </label>
+
+      <label class="block">
+        <span class="mb-1 block text-sm font-medium">Prix unitaire (DH)</span>
+        <input type="text" required class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+        <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+      </label>
+
+      <label class="block">
+        <span class="mb-1 block text-sm font-medium">URL de l'image (optionnel)</span>
+        <input type="url" class="w-full rounded-lg border border-stone-300 px-3 py-2" />
+        <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+      </label>
+
+      <div class="flex justify-end gap-3">
+        <button type="button" class="rounded-lg border border-stone-300 px-4 py-2 text-sm">Annuler</button>
+        <button type="submit" class="rounded-lg bg-green-800 px-4 py-2 text-sm text-white hover:bg-green-700">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+    
 <script src="index.js" type="module"></script>
 </body>
 
