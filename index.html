@@ -164,12 +164,12 @@
         <aside class="order-first h-fit space-y-4 rounded-xl bg-white p-4 lg:order-last lg:top-4 lg:w-72">
             <h2 class="text-lg font-semibold text-green-800">Météo</h2>
 
-            <label id="ville" class="block">
+            <label  class="block">
                 <span class="mb-1 block text-sm font-medium">Ville</span>
-                <input type="text" placeholder="Ex. Safi"
+                <input  id="ville" type="text" placeholder="Ex. Safi"
                     class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
             </label>
-            <button id="voirMeteo" type="button"
+            <button  id="voirMeteo" type="button"
                 class="w-full rounded-lg bg-green-800 px-4 py-2 font-medium text-white hover:bg-green-700">Voir la
                 météo</button>
 
@@ -177,6 +177,7 @@
                 <p id="chargement" class="hidden text-stone-600">Chargement…</p>
                 <p id="erreurMeteo" role="alert" class="hidden rounded-lg bg-red-50 p-2 text-red-700">Erreur : ville introuvable ou pas
                     de connexion.</p>
+                    <strong id="addville" >Safi</strong>
                 <p id="Temperature">Température : <strong>-- °C</strong></p>
                 <p id="timeKm">Vent : <strong>-- km/h</strong></p>
                 <p id="teauxMm">Précipitations : <strong>-- mm</strong></p>
@@ -276,6 +277,7 @@
     </div>
 
     <script src="index.js" type="module"></script>
+    <script src="meteo.js" defer></script>
 </body>
 
 </html>
