@@ -3,6 +3,7 @@ import { caluleStock } from "./calcStock.js"
 import { validerChamps, regles } from "./validation.js";
 import { rechercher  } from "./recherche.js";
 import { filtrer } from "./filter.js";
+import { trier } from "./tri.js";
 
 const pname = document.querySelector("#pname");
 const typePlant = document.querySelector("#typePlant");
@@ -181,10 +182,17 @@ recherche.addEventListener("input", () => {
 
 
 
-
 filtre.addEventListener("change", () => {
     const resultat = filtrer(plants, filtre.value);
 
     afficher(resultat);
     vide.classList.toggle("hidden", resultat.length > 0);
+});
+
+
+
+const tri = document.querySelector("#tri");
+
+tri.addEventListener("change", () => {
+    afficher(trier(plants, tri.value));
 });

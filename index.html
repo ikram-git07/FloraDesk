@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,7 +40,6 @@
                     </article>
                 </div>
             </section>
-
 
             <!-- lformulaire pour l'ajout des plants -->
             <section class=" rounded-xl bg-white p-5 ">
@@ -134,19 +134,20 @@
                     </label>
                     <label class="block">
                         <span class="mb-1 block text-sm font-medium">Trier par</span>
-                        <select  id="tri" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
-                            <option>Nom (A-Z)</option>
-                            <option>Nom (Z-A)</option>
-                            <option>Prix croissant</option>
-                            <option>Prix décroissant</option>
-                            <option>Quantité croissante</option>
-                            <option>Quantité décroissante</option>
+                        <select id="tri" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
+                            <option value="nom-asc">Nom (A-Z)</option>
+                            <option value="nom-desc">Nom (Z-A)</option>
+                            <option value="prix-asc">Prix croissant</option>
+                            <option value="prix-desc">Prix décroissant</option>
+                            <option value="qte-asc">Quantité croissante</option>
+                            <option value="qte-desc">Quantité décroissante</option>
                         </select>
                     </label>
                 </div>
 
                 <!-- cas d'erreur au niveau de la recherche-->
-                <p id="vide" class="hidden rounded-xl border border-dashed border-green-600 bg-green-100/50 p-8 text-center">
+                <p id="vide"
+                    class="hidden rounded-xl border border-dashed border-green-600 bg-green-100/50 p-8 text-center">
                     Aucune plante ne correspond à votre recherche.
                 </p>
 
@@ -163,23 +164,23 @@
         <aside class="order-first h-fit space-y-4 rounded-xl bg-white p-4 lg:order-last lg:top-4 lg:w-72">
             <h2 class="text-lg font-semibold text-green-800">Météo</h2>
 
-            <label class="block">
+            <label id="ville" class="block">
                 <span class="mb-1 block text-sm font-medium">Ville</span>
                 <input type="text" placeholder="Ex. Safi"
                     class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
             </label>
-            <button type="button"
+            <button id="voirMeteo" type="button"
                 class="w-full rounded-lg bg-green-800 px-4 py-2 font-medium text-white hover:bg-green-700">Voir la
                 météo</button>
 
             <div class="space-y-2 text-sm">
-                <p class="hidden text-stone-600">Chargement…</p>
-                <p role="alert" class="hidden rounded-lg bg-red-50 p-2 text-red-700">Erreur : ville introuvable ou pas
+                <p id="chargement" class="hidden text-stone-600">Chargement…</p>
+                <p id="erreurMeteo" role="alert" class="hidden rounded-lg bg-red-50 p-2 text-red-700">Erreur : ville introuvable ou pas
                     de connexion.</p>
-                <p>Température : <strong>-- °C</strong></p>
-                <p>Vent : <strong>-- km/h</strong></p>
-                <p>Précipitations : <strong>-- mm</strong></p>
-                <p class="rounded-lg bg-amber-100 p-2">Conseil : choisissez une ville.</p>
+                <p id="Temperature">Température : <strong>-- °C</strong></p>
+                <p id="timeKm">Vent : <strong>-- km/h</strong></p>
+                <p id="teauxMm">Précipitations : <strong>-- mm</strong></p>
+                <p id="Conseil" class="rounded-lg bg-amber-100 p-2">Conseil : choisissez une ville.</p>
             </div>
         </aside>
     </main>
