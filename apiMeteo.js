@@ -11,7 +11,6 @@ async function fetchJson(url) {
 }
 
 
-
 export async function getMeteo(ville) {
     const url =`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=fr&countryCode=MA`;
     const data =await fetchJson(url);

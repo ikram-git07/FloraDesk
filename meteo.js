@@ -6,3 +6,6 @@ const timeKm =document.querySelector("#timeKm");
 const teauxMm =document.querySelector("#teauxMm");
 const Conseil=document.querySelector("#Conseil");
 
+import {getMeteo, getWeather} from "./apiMeteo.js"
+ import {sauvgarde, recopmeteo}  from "./localstorage.js"
+ 
