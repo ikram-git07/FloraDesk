@@ -2,7 +2,7 @@ import { getcard } from "./api.js"
 import { caluleStock } from "./calcStock.js"
 import { validerChamps, regles } from "./validation.js";
 import { rechercher  } from "./recherche.js";
-
+import { filtrer } from "./filter.js";
 
 const pname = document.querySelector("#pname");
 const typePlant = document.querySelector("#typePlant");
@@ -167,12 +167,24 @@ function annulerModificat() {
 }
 
 
+const recherche = document.querySelector("#recherche");
+const vide = document.querySelector("#vide");
+const filtre = document.querySelector("#filtre");
+
+
+recherche.addEventListener("input", () => {
+    const resultat = rechercher(plants, recherche.value);
+
+    afficher(resultat);
+    vide.classList.toggle("hidden", resultat.length > 0);
+});
 
 
 
 
+filtre.addEventListener("change", () => {
+    const resultat = filtrer(plants, filtre.value);
 
-
-
-
-
+    afficher(resultat);
+    vide.classList.toggle("hidden", resultat.length > 0);
+});
