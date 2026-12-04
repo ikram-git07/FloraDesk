@@ -1,5 +1,7 @@
 import { getcard } from "./api.js"
 import { caluleStock } from "./calcStock.js"
+import { validerChamps, regles } from "./validation.js";
+import { rechercher  } from "./recherche.js";
 
 
 const pname = document.querySelector("#pname");
@@ -10,9 +12,17 @@ const vprix = document.querySelector("#vprix");
 const save = document.querySelector("#save");
 const image = document.querySelector("#image");
 
+const modalmodif = document.querySelector("#modalmodif");
+const annulerModif = document.querySelector("#annulerModif");
 
 
+const calcStock = document.querySelector("#calcStock");
+const calcQuant = document.querySelector("#calcQuant");
+const totl = document.querySelector("#totl");
 
+const modalSupp = document.querySelector("#modalSupp");
+const annulerSupp = document.querySelector("#annulerSupp");
+const confirmerSupp = document.querySelector("#confirmerSupp");
 
 // affichage des plants dans lmain
 const cparent = document.getElementById("continair");
@@ -65,6 +75,9 @@ const form = save.closest("form");
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
+     if (!validerChamps(regles(pname, typePlant, position, quantite, vprix, image))) 
+        return;
+
     const nouvelle = {
         id: crypto.randomUUID(),
         name: pname.value,
@@ -72,7 +85,7 @@ form.addEventListener("submit", (e) => {
         category: typePlant.value,
         exposition: position.value,
         quantity: Number(quantite.value),
-        price: Number(vprix.value),
+        price: Number(vprix.value.replace(",", ".")),
         image: image.value || "https://th.bing.com/th/id/OIP.hln6xoMCJ54vgbw8fmJ_0wHaHa?w=157&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
     };
 
@@ -82,13 +95,8 @@ form.addEventListener("submit", (e) => {
     form.reset();
 });
 
-const calcStock = document.querySelector("#calcStock");
-const calcQuant = document.querySelector("#calcQuant");
-const totl = document.querySelector("#totl");
 
-const modalSupp = document.querySelector("#modalSupp");
-const annulerSupp = document.querySelector("#annulerSupp");
-const confirmerSupp = document.querySelector("#confirmerSupp");
+
 
 // la supprission
 let idASupprimer = null;
@@ -118,8 +126,6 @@ cparent.addEventListener("click", (e) => {
 });
 
 
-
-
 annulerSupp.addEventListener("click", fermerModalSupp);
 confirmerSupp.addEventListener("click", () => {
     plants = plants.filter((p) => String(p.id) !== idASupprimer);
@@ -129,13 +135,7 @@ confirmerSupp.addEventListener("click", () => {
 });
 
 // la modification
-
-const modalmodif = document.querySelector("#modalmodif");
-const annulerModif = document.querySelector("#annulerModif");
-const saveModif = document.querySelector("#saveModif");
-
 annulerModif.addEventListener("click", annulerModificat);
-
 document.querySelector("#formModif").addEventListener("submit", (e) => {
     e.preventDefault();
     console.log("submit khdam", idmodifer);
@@ -147,7 +147,6 @@ document.querySelector("#formModif").addEventListener("submit", (e) => {
     plante.quantity = Number(document.querySelector("#modifQuantite").value);
     plante.price = Number(document.querySelector("#modifVprix").value);
     plante.image = document.querySelector("#modifImage").value;
-
 
     afficher(plants);
     caluleStock(plants, calcStock, calcQuant, totl);
@@ -166,6 +165,20 @@ function annulerModificat() {
     modalmodif.classList.remove("flex");
     modalmodif.classList.add("hidden");
 }
+
+
+
+const recherche = document.querySelector("#recherche");
+const vide = document.querySelector("#vide");
+
+recherche.addEventListener("input", () => {
+    const resultat = rechercher(plants, recherche.value);
+
+    afficher(resultat);
+    vide.classList.toggle("hidden", resultat.length > 0);
+});
+
+
 
 
 
