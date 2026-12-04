@@ -168,15 +168,7 @@ function annulerModificat() {
 
 
 
-const recherche = document.querySelector("#recherche");
-const vide = document.querySelector("#vide");
 
-recherche.addEventListener("input", () => {
-    const resultat = rechercher(plants, recherche.value);
-
-    afficher(resultat);
-    vide.classList.toggle("hidden", resultat.length > 0);
-});
 
 
 
