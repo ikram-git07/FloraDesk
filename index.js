@@ -4,6 +4,9 @@ import { validerChamps, regles } from "./validation.js";
 import { rechercher  } from "./recherche.js";
 import { filtrer } from "./filter.js";
 import { trier } from "./tri.js";
+import { getMeteo } from "./apiMeteo.js";
+
+getMeteo("safi")
 
 const pname = document.querySelector("#pname");
 const typePlant = document.querySelector("#typePlant");
