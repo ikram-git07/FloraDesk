@@ -28,6 +28,9 @@ const modalSupp = document.querySelector("#modalSupp");
 const annulerSupp = document.querySelector("#annulerSupp");
 const confirmerSupp = document.querySelector("#confirmerSupp");
 
+
+
+
 // affichage des plants dans lmain
 const cparent = document.getElementById("continair");
 console.log(cparent);
@@ -195,7 +198,20 @@ filtre.addEventListener("change", () => {
 
 
 const tri = document.querySelector("#tri");
-
 tri.addEventListener("change", () => {
     afficher(trier(plants, tri.value));
 });
+
+
+function appliquerFiltres() {
+    let resultat = plants;
+    resultat = rechercher(resultat, recherche.value);
+    resultat = filtrer(resultat, filtre.value);
+    resultat = trier(resultat, tri.value);
+    afficher(resultat);
+
+    vide.classList.toggle("hidden", resultat.length > 0);
+}
+recherche.addEventListener("input", appliquerFiltres);
+filtre.addEventListener("change", appliquerFiltres);
+tri.addEventListener("change", appliquerFiltres);

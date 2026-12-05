@@ -11,7 +11,7 @@ async function fetchJson(url) {
 
 
 export async function getMeteo(ville) {
-    const url =`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=fr&countryCode=MA`;
+    const url =`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr&countryCode=MA`;
     const data =await fetchJson(url);
 
     if(!data.results || data.results.length === 0) {
@@ -22,7 +22,7 @@ export async function getMeteo(ville) {
 }
 
 
-async function getWeather(latitude, longitude) {
+ export async function getWeather(latitude, longitude) {
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`;
 
   const data = await fetchJson(url);
@@ -32,7 +32,6 @@ async function getWeather(latitude, longitude) {
   }
   return data.current;
 }
-function afficherDonnes (e)
 
 
 
