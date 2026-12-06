@@ -1,5 +1,3 @@
-
-
 import {getMeteo, getWeather} from "./apiMeteo.js"
 import {sauvgarde, recopmeteo}  from "./localstorage.js"
 
@@ -71,11 +69,12 @@ voirMeteo.addEventListener("click", ()=>{
   }
   chercher(nom);
 
+  ville.value = "";
 });
 
 const derniere =recopmeteo();
 if (derniere){
-  ville.value =derniere.ville;
+
   chercher(derniere.ville);
 
 }

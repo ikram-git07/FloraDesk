@@ -51,6 +51,12 @@
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
+                    <label>
+                        <span class="mb-1 block text-sm font-medium">Nom scientifique</span>
+                        <input id="scientifique" type="text"
+                            class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
+                        <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+                    </label>
 
                     <label>
                         <span class="mb-1 block text-sm font-medium">Catégorie</span>
@@ -77,13 +83,13 @@
                         </select>
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
+
                     <label>
                         <span class="mb-1 block text-sm font-medium">Quantité</span>
                         <input id="quantite" type="text" required
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
                         <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
                     </label>
-
                     <label>
                         <span class="mb-1 block text-sm font-medium">Prix unitaire (DH)</span>
                         <input id="vprix" type="text" inputmode="decimal" required
@@ -92,7 +98,20 @@
                     </label>
 
 
-                    <label>
+                    <label class="block">
+                        <span class="mb-1 block text-sm font-medium ">Arrosage</span>
+                        <select required id="arrosage"
+                            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
+                            <option value="">Choisir…</option>
+                            <option>Faible</option>
+                            <option>Modéré</option>
+                            <option>Fréquent</option>
+                        </select>
+                        <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+                    </label>
+
+
+                    <label class="lg:col-span-2">
                         <span class="mb-1 block text-sm font-medium">URL de l'image (optionnel)</span>
                         <input id="image" type="url"
                             class="w-full rounded-lg border border-stone-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
@@ -141,6 +160,7 @@
                             <option value="qte-asc">Quantité croissante</option>
                             <option value="qte-desc">Quantité décroissante</option>
                         </select>
+
                     </label>
                 </div>
 
@@ -195,6 +215,7 @@
 
     </footer>
     <!-- Modal de suppression -->
+
     <div id="modalSupp" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
         <div role="dialog" aria-modal="true" class="w-full max-w-sm rounded-xl bg-white p-6">
             <h2 class="text-lg font-semibold text-green-800">Supprimer cette plante ?</h2>
@@ -222,6 +243,13 @@
                         class="w-full rounded-lg border border-stone-300 px-3 py-2" />
                 </label>
 
+                <label>
+                    <span class="mb-1 block text-sm font-medium">Nom scientifique</span>
+                    <input id="modifScientifique" type="text"
+                        class="w-full rounded-lg border border-stone-300 px-3 py-2 />
+                    <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
+                </label>
+
                 <label class="block">
                     <span class="mb-1 block text-sm font-medium">Catégorie</span>
                     <select id="modifTypePlant" required
@@ -246,6 +274,18 @@
                         <option>Lumière indirecte</option>
                     </select>
                 </label>
+                <label class="block">
+                    <span class="mb-1 block text-sm font-medium ">Arrosage</span>
+                    <select required id="modifArrosage"
+                        class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
+                        <option value="">Choisir…</option>
+                        <option>Faible</option>
+                        <option>Modéré</option>
+                        <option>Fréquent</option>
+                    </select>
+                   
+                </label>
+
 
                 <label class="block">
                     <span class="mb-1 block text-sm font-medium">Quantité</span>
@@ -285,17 +325,3 @@
 </body>
 
 </html>
-
-
-
-
-<!-- <label class="block">
-  <span class="mb-1 block text-sm font-medium">Arrosage</span>
-  <select required class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
-    <option value="">Choisir…</option>
-    <option>Faible</option>
-    <option>Modéré</option>
-    <option>Fréquent</option>
-  </select>
-  <span class="mt-1 block min-h-5 text-sm text-red-600"></span>
-</label> -->

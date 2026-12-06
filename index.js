@@ -4,13 +4,14 @@ import { validerChamps, regles } from "./validation.js";
 import { rechercher  } from "./recherche.js";
 import { filtrer } from "./filter.js";
 import { trier } from "./tri.js";
-import { getMeteo } from "./apiMeteo.js";
 
-getMeteo("safi")
+
 
 const pname = document.querySelector("#pname");
+const scientifique = document.querySelector("#scientifique");
 const typePlant = document.querySelector("#typePlant");
 const position = document.querySelector("#position");
+const arrosage =document.querySelector("#arrosage");
 const quantite = document.querySelector("#quantite");
 const vprix = document.querySelector("#vprix");
 const save = document.querySelector("#save");
@@ -56,7 +57,8 @@ function afficher(liste) {
                             <p class="text-sm"><span
                                     class="rounded bg-green-100 px-2 py-0.5 text-green-800">${plante.category}</span> · ${plante.exposition}
                             </p>
-                            <p class="text-sm">Stock : <strong>${plante.quantity}</strong> · <strong>${plante.price} DH</strong></p>
+                            <p class="text-sm"> <strong>${plante.watering} </strong> . Stock : <strong>${plante.quantity}</strong> </p> 
+                         <p> <strong>${plante.price} DH</strong></p>
                             <div class="flex flex-row flex-nowrap gap-2 pt-3">
                                 <button type="button"
                                     class=" modif rounded-lg bg-amber-500 px-4 py-1.5 text-sm font-medium hover:bg-amber-400">Modifier</button>
@@ -88,7 +90,8 @@ form.addEventListener("submit", (e) => {
     const nouvelle = {
         id: crypto.randomUUID(),
         name: pname.value,
-        scientificName: "",
+        scientificName: scientifique.value,
+        watering: arrosage.value,
         category: typePlant.value,
         exposition: position.value,
         quantity: Number(quantite.value),
@@ -122,8 +125,10 @@ cparent.addEventListener("click", (e) => {
         const warda = plants.find((p) => String(p.id) === idmodifer);
 
         document.querySelector("#modifName").value = warda.name;
+        document.querySelector("#modifScientifique").value=warda.scientificName
         document.querySelector("#modifTypePlant").value = warda.category;
         document.querySelector("#modifPosition").value = warda.exposition;
+        document.querySelector("#modifArrosage").value = warda.watering;
         document.querySelector("#modifQuantite").value = warda.quantity;
         document.querySelector("#modifVprix").value = warda.price;
         document.querySelector("#modifImage").value = warda.image;
@@ -149,6 +154,8 @@ document.querySelector("#formModif").addEventListener("submit", (e) => {
     const plante =plants.find((p)=> String(p.id) === idmodifer);
 
     plante.name = document.querySelector("#modifName").value;
+    plante.scientificName =document.querySelector("#modifScientifique").value;
+    plante.watering =document.querySelector("#modifArrosage").value;
     plante.category = document.querySelector("#modifTypePlant").value;
     plante.exposition = document.querySelector("#modifPosition").value;
     plante.quantity = Number(document.querySelector("#modifQuantite").value);
@@ -177,7 +184,6 @@ function annulerModificat() {
 const recherche = document.querySelector("#recherche");
 const vide = document.querySelector("#vide");
 const filtre = document.querySelector("#filtre");
-
 
 recherche.addEventListener("input", () => {
     const resultat = rechercher(plants, recherche.value);
@@ -212,6 +218,7 @@ function appliquerFiltres() {
 
     vide.classList.toggle("hidden", resultat.length > 0);
 }
+
 recherche.addEventListener("input", appliquerFiltres);
 filtre.addEventListener("change", appliquerFiltres);
 tri.addEventListener("change", appliquerFiltres);
